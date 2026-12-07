@@ -1,0 +1,3 @@
+Variable,Test,H_Statistic,P_Value,Groups_Compared,Interpretation
+Turbidity_NTU,Kruskal-Wallis H-test,609713.617415724,0.0,11,Statistically different distributions (exploratory)
+Dissolved_Oxygen_raw,Kruskal-Wallis H-test,131346.52340552895,0.0,11,Statistically different distributions (exploratory)

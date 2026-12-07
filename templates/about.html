@@ -1,0 +1,194 @@
+
+{% extends "base.html" %}
+
+{% block title %}About the Research | AQU-03{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <p class="eyebrow">ABOUT THE PROJECT</p>
+    <h1>Research Methodology</h1>
+    <p>
+        Understanding the association between turbidity
+        and dissolved oxygen in aquaculture ponds.
+    </p>
+</section>
+
+<section class="analysis-section">
+    <h2>1. Research Background</h2>
+
+    <p>
+        Water quality is an important factor in maintaining
+        a suitable environment for aquatic organisms.
+        Turbidity describes the cloudiness of water caused
+        by suspended particles, while dissolved oxygen
+        refers to the oxygen present in water.
+    </p>
+
+    <p>
+        This study examines the statistical association
+        between turbidity and dissolved oxygen readings
+        collected from freshwater aquaponics fish ponds.
+    </p>
+</section>
+
+<section class="analysis-section">
+    <h2>2. Research Objectives</h2>
+
+    <ul>
+        <li>Examine the relationship between turbidity and dissolved oxygen readings.</li>
+        <li>Calculate descriptive statistics for both variables.</li>
+        <li>Determine the correlation using Pearson and Spearman methods.</li>
+        <li>Assess potential outliers using the IQR method.</li>
+        <li>Compare the distributions of measurements across different ponds.</li>
+        <li>Present the results through static visualizations and interactive animations.</li>
+    </ul>
+</section>
+
+<section class="analysis-section">
+    <h2>3. Dataset Description</h2>
+
+    <p>
+        The study uses the Sensor-Based Aquaponics Fish Pond
+        Datasets documented by Udanor et al. (2022).
+        The dataset contains sensor readings collected from
+        freshwater aquaponics catfish ponds.
+    </p>
+
+    <ul>
+        <li><strong>Number of ponds:</strong> 11 available pond datasets</li>
+        <li><strong>Total processed observations:</strong> 1,013,270</li>
+        <li><strong>Collection period:</strong> June to mid-October 2021</li>
+        <li><strong>Recording interval:</strong> Approximately every five seconds</li>
+        <li><strong>Independent variable:</strong> Turbidity (NTU)</li>
+        <li><strong>Dependent variable:</strong> Dissolved Oxygen (raw recorded value)</li>
+    </ul>
+
+    <p>
+        Pond 5 was not available in the downloaded dataset.
+        The dissolved oxygen measurement unit requires further
+        verification, so the website presents its values as raw
+        recorded measurements rather than assigning an unverified unit.
+    </p>
+</section>
+
+<section class="analysis-section">
+    <h2>4. Data Processing and Cleaning</h2>
+
+    <p>
+        The original pond CSV files were combined into a
+        consolidated dataset. The data processing procedure
+        included the following steps:
+    </p>
+
+    <ol>
+        <li>Loading the original pond datasets.</li>
+        <li>Standardizing the turbidity and dissolved oxygen column names.</li>
+        <li>Converting the selected measurements into numeric values.</li>
+        <li>Removing missing or non-finite target measurements.</li>
+        <li>Removing negative turbidity readings.</li>
+        <li>Combining the cleaned records into one analysis dataset.</li>
+    </ol>
+
+    <p>
+        Zero dissolved oxygen readings and potential outliers
+        were retained to avoid automatically removing observations
+        that may represent actual recorded conditions.
+    </p>
+</section>
+
+<section class="analysis-section">
+    <h2>5. Statistical Methods</h2>
+
+    <h3>Descriptive Statistics</h3>
+    <p>
+        Count, mean, median, standard deviation, variance,
+        minimum, maximum, range, and skewness were calculated
+        to summarize the measurements.
+    </p>
+
+    <h3>Pearson Correlation</h3>
+    <p>
+        Used to examine the strength and direction of the
+        linear association between turbidity and dissolved oxygen.
+    </p>
+
+    <h3>Spearman Rank Correlation</h3>
+    <p>
+        Used to evaluate the strength and direction of the
+        rank-based association between the two variables.
+    </p>
+
+    <h3>Interquartile Range (IQR)</h3>
+    <p>
+        Used to identify potential outliers based on values
+        outside the lower and upper IQR fences.
+    </p>
+
+    <h3>Kruskal-Wallis H-test</h3>
+    <p>
+        Used as an exploratory nonparametric method to compare
+        measurement distributions across the available ponds.
+    </p>
+</section>
+
+<section class="analysis-section">
+    <h2>6. Data Visualization and Animation</h2>
+
+    <p>
+        Three static visualizations were generated:
+    </p>
+
+    <ul>
+        <li>Turbidity versus dissolved oxygen scatter plot</li>
+        <li>Turbidity distribution histogram</li>
+        <li>Dissolved oxygen distribution histogram</li>
+    </ul>
+
+    <p>
+        Two interactive Plotly animations were also developed:
+    </p>
+
+    <ul>
+        <li>Pond comparison animation</li>
+        <li>Progressive relationship animation</li>
+    </ul>
+</section>
+
+<section class="analysis-section">
+    <h2>7. Research Limitations</h2>
+
+    <ul>
+        <li>Correlation does not establish causation.</li>
+        <li>Repeated sensor readings at five-second intervals may not be independent.</li>
+        <li>The dissolved oxygen unit has not yet been independently verified.</li>
+        <li>Some turbidity readings may be affected by sensor measurement limits.</li>
+        <li>Removing negative turbidity readings may introduce selection bias.</li>
+        <li>Differences in pond conditions and sensor calibration may influence the results.</li>
+    </ul>
+
+    <p>
+        Therefore, the statistical findings should be interpreted
+        cautiously and should not be treated as proof that turbidity
+        directly causes changes in dissolved oxygen.
+    </p>
+</section>
+
+<section class="analysis-section">
+    <h2>8. Data Source</h2>
+
+    <p>
+        Udanor et al. (2022), Sensor-Based Aquaponics Fish Pond
+        Datasets.
+    </p>
+
+    <p>
+        Original research article:
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9253161/"
+           target="_blank" rel="noopener noreferrer">
+            Read the published research article
+        </a>
+    </p>
+</section>
+
+{% endblock %}

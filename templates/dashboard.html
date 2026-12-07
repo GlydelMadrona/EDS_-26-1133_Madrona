@@ -1,0 +1,137 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | AQU-03 Research{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <p class="eyebrow">RESEARCH DASHBOARD</p>
+
+    <h1>Welcome, {{ current_user.username }}!</h1>
+
+    <p>
+        Explore the relationship between water turbidity
+        and dissolved oxygen levels in aquaculture ponds.
+    </p>
+</section>
+
+<section class="dashboard-overview">
+
+    <div class="overview-card">
+        <h3>Topic ID</h3>
+        <p class="overview-value">AQU-03</p>
+        <small>Aquaculture and Hydrobiology</small>
+    </div>
+
+    <div class="overview-card">
+        <h3>Total Observations</h3>
+        <p class="overview-value">1,013,270</p>
+        <small>Processed sensor readings</small>
+    </div>
+
+    <div class="overview-card">
+        <h3>Ponds Analyzed</h3>
+        <p class="overview-value">11</p>
+        <small>Aquaculture ponds</small>
+    </div>
+
+</section>
+
+<section class="dashboard-content">
+    <div class="section-heading">
+        <p class="eyebrow">RESEARCH OVERVIEW</p>
+        <h2>Understanding Water Quality</h2>
+    </div>
+
+    <p>
+        This research investigates whether turbidity levels
+        are associated with dissolved oxygen readings
+        in aquaculture ponds.
+    </p>
+
+    <p>
+        Through statistical analysis and data visualization,
+        the study aims to identify patterns, trends, and
+        possible relationships between the two variables.
+    </p>
+
+    <div class="research-details">
+        <div>
+            <h3>Independent Variable</h3>
+            <p>Turbidity (NTU)</p>
+        </div>
+
+        <div>
+            <h3>Dependent Variable</h3>
+            <p>Dissolved Oxygen (raw recorded value)</p>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-content">
+    <div class="section-heading">
+        <p class="eyebrow">STATISTICAL FINDINGS</p>
+        <h2>Key Research Results</h2>
+    </div>
+
+    <div class="dashboard-overview">
+
+        <div class="overview-card">
+            <h3>Pearson Correlation</h3>
+            <p class="overview-value">-0.2505</p>
+            <small>Weak negative association</small>
+        </div>
+
+        <div class="overview-card">
+            <h3>Spearman Correlation</h3>
+            <p class="overview-value">-0.2482</p>
+            <small>Weak negative association</small>
+        </div>
+
+        <div class="overview-card">
+            <h3>DO Potential Outliers</h3>
+            <p class="overview-value">9.21%</p>
+            <small>Identified using the IQR method</small>
+        </div>
+
+    </div>
+
+    <p>
+        The pooled correlation results indicate a weak negative
+        association between turbidity and dissolved oxygen readings.
+        However, this relationship does not establish causation.
+    </p>
+</section>
+
+<section class="dashboard-actions">
+
+    <div class="action-card">
+        <h3>Dataset and Analysis</h3>
+
+        <p>
+            View the dataset, cleaning summary,
+            statistical results, and visualizations.
+        </p>
+
+        <a href="{{ url_for('analysis') }}" class="btn primary">
+            Explore Analysis
+        </a>
+    </div>
+
+    <div class="action-card">
+        <h3>Research Methodology</h3>
+
+        <p>
+            Learn about the data source, processing methods,
+            and limitations of the research.
+        </p>
+
+        <a href="{{ url_for('about') }}" class="btn secondary">
+            View Methodology
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

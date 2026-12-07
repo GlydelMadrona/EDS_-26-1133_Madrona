@@ -1,0 +1,88 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | AQU-03 Research{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">AQUACULTURE AND HYDROBIOLOGY</p>
+
+        <h1>
+            Understanding the Relationship Between
+            <span>Turbidity and Dissolved Oxygen</span>
+        </h1>
+
+        <p class="hero-description">
+            A statistical research and data visualization project
+            investigating the relationship between water turbidity
+            and dissolved oxygen levels in aquaculture ponds.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('register') }}" class="btn primary">
+                Get Started
+            </a>
+
+            <a href="{{ url_for('about') }}" class="btn secondary">
+                Learn More
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="research-intro">
+    <p class="eyebrow">ABOUT THE RESEARCH</p>
+
+    <h2>Why Does Water Quality Matter?</h2>
+
+    <p>
+        Water quality plays an important role in maintaining
+        a healthy aquaculture environment. Turbidity measures
+        the cloudiness of water, while dissolved oxygen refers
+        to the amount of oxygen available in the water.
+    </p>
+
+    <p>
+        This research aims to examine whether changes in
+        turbidity are associated with changes in dissolved
+        oxygen levels in aquaculture ponds.
+    </p>
+</section>
+
+<section class="research-cards">
+
+    <div class="research-card">
+        <h3>Turbidity</h3>
+        <p>
+            Measures the cloudiness of water caused by
+            suspended particles.
+        </p>
+    </div>
+
+    <div class="research-card">
+        <h3>Dissolved Oxygen</h3>
+        <p>
+            Measures the oxygen available in water
+            for aquatic organisms.
+        </p>
+    </div>
+
+    <div class="research-card">
+        <h3>Data Analysis</h3>
+        <p>
+            Uses statistical methods and visualizations
+            to examine the relationship between variables.
+        </p>
+    </div>
+
+</section>
+
+<section class="topic-info">
+    <p><strong>Topic ID:</strong> AQU-03</p>
+    <p><strong>Research Pillar:</strong> Aquaculture and Hydrobiology</p>
+    <p><strong>Research Focus:</strong> Turbidity versus DO Generation</p>
+</section>
+
+{% endblock %}

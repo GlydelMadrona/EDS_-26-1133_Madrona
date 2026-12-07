@@ -1,0 +1,80 @@
+
+{% extends "base.html" %}
+
+{% block title %}Sign Up | AQU-03 Research{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-card">
+
+        <p class="eyebrow">CREATE YOUR ACCOUNT</p>
+
+        <h1>Join AQU-03 Research</h1>
+
+        <p class="auth-description">
+            Register to access our research dashboard
+            and water quality data analysis.
+        </p>
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.username.label }}
+                {{ form.username(class="form-control",
+                                  placeholder="Enter your username") }}
+
+                {% for error in form.username.errors %}
+                    <small class="error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.email.label }}
+                {{ form.email(class="form-control",
+                              placeholder="Enter your email") }}
+
+                {% for error in form.email.errors %}
+                    <small class="error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.password.label }}
+                {{ form.password(class="form-control",
+                                 placeholder="Create a password") }}
+
+                {% for error in form.password.errors %}
+                    <small class="error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.confirm_password.label }}
+                {{ form.confirm_password(class="form-control",
+                                          placeholder="Confirm your password") }}
+
+                {% for error in form.confirm_password.errors %}
+                    <small class="error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn primary full-width">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Sign in here</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

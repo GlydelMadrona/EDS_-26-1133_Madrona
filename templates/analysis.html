@@ -1,0 +1,271 @@
+
+{% extends "base.html" %}
+
+{% block title %}Research Analysis | AQU-03{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <h1>Research Analysis</h1>
+    <p>
+        Statistical analysis of turbidity and dissolved oxygen
+        readings across 11 aquaculture ponds.
+    </p>
+</section>
+
+<!-- DATASET OVERVIEW -->
+<section class="analysis-section">
+    <h2>1. Dataset Overview</h2>
+
+    <p><strong>Total observations:</strong>
+        {{ descriptive_stats[0]["Count"] }}
+    </p>
+
+    <p><strong>Number of ponds:</strong> 11</p>
+    <p><strong>Independent variable:</strong> Turbidity (NTU)</p>
+    <p><strong>Dependent variable:</strong>
+        Dissolved Oxygen (raw recorded value)
+    </p>
+</section>
+
+<!-- DESCRIPTIVE STATISTICS -->
+<section class="analysis-section">
+    <h2>2. Descriptive Statistics</h2>
+
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Variable</th>
+                    <th>Count</th>
+                    <th>Mean</th>
+                    <th>Median</th>
+                    <th>Std. Deviation</th>
+                    <th>Variance</th>
+                    <th>Minimum</th>
+                    <th>Maximum</th>
+                    <th>Range</th>
+                    <th>Skewness</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in descriptive_stats %}
+                <tr>
+                    <td>{{ row["Variable"] }}</td>
+                    <td>{{ "{:,.0f}".format(row["Count"]) }}</td>
+                    <td>{{ "%.3f"|format(row["Mean"]) }}</td>
+                    <td>{{ "%.3f"|format(row["Median"]) }}</td>
+                    <td>{{ "%.3f"|format(row["Standard Deviation"]) }}</td>
+                    <td>{{ "%.3f"|format(row["Variance"]) }}</td>
+                    <td>{{ "%.3f"|format(row["Minimum"]) }}</td>
+                    <td>{{ "%.3f"|format(row["Maximum"]) }}</td>
+                    <td>{{ "%.3f"|format(row["Range"]) }}</td>
+                    <td>{{ "%.3f"|format(row["Skewness"]) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- CORRELATION -->
+<section class="analysis-section">
+    <h2>3. Correlation Analysis</h2>
+
+    <p>
+        Pearson correlation measures linear association,
+        while Spearman correlation measures rank-based association.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Method</th>
+                <th>Correlation</th>
+                <th>Reported P-value</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in correlation_results %}
+            <tr>
+                <td>{{ row["Method"] }}</td>
+                <td>{{ "%.4f"|format(row["Correlation"]) }}</td>
+                <td>{{ row["P-value"] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p>
+        The pooled results indicate a weak negative association
+        between turbidity and dissolved oxygen readings.
+        Correlation does not establish causation.
+    </p>
+</section>
+
+<!-- OUTLIER ASSESSMENT -->
+<section class="analysis-section">
+    <h2>4. Outlier Assessment</h2>
+
+    <p>
+        Outliers were identified using the Interquartile Range
+        (IQR) method.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Variable</th>
+                <th>Observations</th>
+                <th>Outlier Count</th>
+                <th>Outlier Percentage</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in overall_outliers %}
+            <tr>
+                <td>{{ row["Variable"] }}</td>
+                <td>{{ "{:,.0f}".format(row["Observations"]) }}</td>
+                <td>{{ "{:,.0f}".format(row["Outlier_Count"]) }}</td>
+                <td>{{ "%.2f"|format(row["Outlier_Percentage"]) }}%</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p>
+        Identified outliers were retained for further investigation
+        and were not automatically removed.
+    </p>
+</section>
+
+<!-- GROUP COMPARISON -->
+<section class="analysis-section">
+    <h2>5. Group Comparison Analysis</h2>
+
+    <p>
+        The Kruskal-Wallis H-test was used to compare the
+        distributions across the 11 ponds.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Variable</th>
+                <th>Test</th>
+                <th>H-statistic</th>
+                <th>Reported P-value</th>
+                <th>Groups</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in group_comparison %}
+            <tr>
+                <td>{{ row["Variable"] }}</td>
+                <td>{{ row["Test"] }}</td>
+                <td>{{ "%.3f"|format(row["H_Statistic"]) }}</td>
+                <td>{{ row["P_Value"] }}</td>
+                <td>{{ row["Groups_Compared"] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p>
+        The results suggest differences in distributions among
+        the ponds. These tests are exploratory because repeated
+        sensor readings may not be statistically independent.
+    </p>
+</section>
+
+<!-- POND SUMMARY -->
+<section class="analysis-section">
+    <h2>6. Pond-Level Summary</h2>
+
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Pond</th>
+                    <th>Variable</th>
+                    <th>Observations</th>
+                    <th>Mean</th>
+                    <th>Median</th>
+                    <th>Standard Deviation</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in pond_summary %}
+                <tr>
+                    <td>{{ row["Pond_ID"] }}</td>
+                    <td>{{ row["Variable"] }}</td>
+                    <td>{{ "{:,.0f}".format(row["Observations"]) }}</td>
+                    <td>{{ "%.3f"|format(row["Mean"]) }}</td>
+                    <td>{{ "%.3f"|format(row["Median"]) }}</td>
+                    <td>{{ "%.3f"|format(row["Standard_Deviation"]) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- STATIC GRAPHS -->
+<section class="analysis-section">
+    <h2>7. Data Visualizations</h2>
+
+    <h3>Turbidity versus Dissolved Oxygen</h3>
+    <img
+        src="{{ url_for('static', filename='images/turbidity_vs_oxygen.png') }}"
+        alt="Turbidity versus dissolved oxygen scatter plot"
+        class="analysis-image"
+    >
+
+    <h3>Turbidity Distribution</h3>
+    <img
+        src="{{ url_for('static', filename='images/turbidity_distribution.png') }}"
+        alt="Turbidity distribution histogram"
+        class="analysis-image"
+    >
+
+    <h3>Dissolved Oxygen Distribution</h3>
+    <img
+        src="{{ url_for('static', filename='images/oxygen_distribution.png') }}"
+        alt="Dissolved oxygen distribution histogram"
+        class="analysis-image"
+    >
+</section>
+
+<!-- ANIMATIONS -->
+<section class="analysis-section">
+    <h2>8. Interactive Data Animations</h2>
+
+    <h3>Pond Comparison Animation</h3>
+    <iframe
+        src="{{ url_for('static', filename='animations/pond_comparison_animation.html') }}"
+        class="analysis-frame"
+        title="Pond comparison animation">
+    </iframe>
+
+    <h3>Progressive Relationship Animation</h3>
+    <iframe
+        src="{{ url_for('static', filename='animations/progressive_relationship_animation.html') }}"
+        class="analysis-frame"
+        title="Progressive relationship animation">
+    </iframe>
+</section>
+
+<!-- LIMITATIONS -->
+<section class="analysis-section">
+    <h2>9. Statistical Limitations</h2>
+
+    <ul>
+        <li>The dissolved oxygen measurement unit has not yet been independently verified.</li>
+        <li>Repeated five-second sensor readings may exhibit temporal dependence.</li>
+        <li>Differences in sensor calibration and pond conditions may affect comparisons.</li>
+        <li>Correlation does not establish a causal relationship.</li>
+        <li>Reported p-values of 0.0 reflect numerical precision limitations.</li>
+    </ul>
+</section>
+
+{% endblock %}
